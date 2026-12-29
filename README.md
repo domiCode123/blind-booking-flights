@@ -25,3 +25,6 @@ Eine schlanke Manifest-V3-Browser-Extension für **Blind Booking** in Google Fli
 
 ## Hinweis
 Google ändert gelegentlich das DOM von Google Flights. Falls einzelne Karten oder Zeitfelder noch durchrutschen, lassen sich die Erkennungsregeln direkt in `content.js` (`getExploreCards`, `extractCityFromCard`, `maskCardTextNodes`) anpassen.
+
+## Datenschutz / Wichtiger Hinweis
+In dieses Repository dürfen **NIE** persönliche Daten (z. B. echte Namen, E-Mail-Adressen, Buchungsnummern, Passwörter, API-Keys oder lokale Dateipfade) eingecheckt oder gespeichert werden.
