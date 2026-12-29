@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <title>Blind Booking – Google Flights</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>Blind Booking</h1>
+      <p class="subtitle">Google Flights &amp; Explore</p>
+    </div>
+    <span id="pageBadge" class="badge">Inaktiv</span>
+  </header>
+
+  <section class="card">
+    <label class="toggle-row">
+      <span>
+        <strong>Blind Mode aktiv</strong>
+        <small>Blendet Ziele, Bilder &amp; Karte aus</small>
+      </span>
+      <input type="checkbox" id="blindMode" />
+    </label>
+
+    <label class="toggle-row">
+      <span>
+        <strong>Explore-Karte verdecken</strong>
+        <small>Verhindert Spoiler durch Pin-Positionen</small>
+      </span>
+      <input type="checkbox" id="hideMap" />
+    </label>
+
+    <label class="toggle-row">
+      <span>
+        <strong>Flugzeiten &amp; Dauer ausblenden</strong>
+        <small>Uhrzeiten, Flugdauer &amp; IATA-Codes</small>
+      </span>
+      <input type="checkbox" id="hideTimes" />
+    </label>
+
+    <label class="toggle-row">
+      <span>
+        <strong>Reihenfolge zufällig mischen</strong>
+        <small>Verdeckt die Explore-Sortierung</small>
+      </span>
+      <input type="checkbox" id="shuffleCards" />
+    </label>
+
+    <label class="toggle-row">
+      <span>
+        <strong>Nur Nonstop-Flüge erzwingen</strong>
+        <small>Setzt den Filter „Stops → Nonstop only“</small>
+      </span>
+      <input type="checkbox" id="forceNonstop" />
+    </label>
+
+    <label class="toggle-row">
+      <span>
+        <strong>Star Alliance erzwingen</strong>
+        <small>Setzt den Filter „Airlines → Star Alliance“</small>
+      </span>
+      <input type="checkbox" id="forceStarAlliance" />
+    </label>
+  </section>
+
+  <section class="card">
+    <label class="toggle-row">
+      <span>
+        <strong>Nur erlaubte Ziele anzeigen</strong>
+        <small>Filtert die linke Explore-Liste</small>
+      </span>
+      <input type="checkbox" id="whitelistEnabled" />
+    </label>
+
+    <div class="field">
+      <div class="field-header">
+        <label for="whitelistInput">Erlaubte Städte (eine pro Zeile oder Komma)</label>
+        <span id="whitelistCount" class="count">0 Ziele</span>
+      </div>
+      <textarea
+        id="whitelistInput"
+        rows="5"
+        placeholder="z. B.&#10;Lissabon&#10;Palma&#10;Porto&#10;Mailand"
+      ></textarea>
+      <div class="btn-row">
+        <button id="saveWhitelist" class="btn btn-primary" type="button">Whitelist speichern</button>
+        <button id="clearWhitelist" class="btn btn-ghost" type="button">Leeren</button>
+      </div>
+      <p id="statusText" class="status-text" role="status"></p>
+    </div>
+  </section>
+
+  <section class="actions">
+    <button id="pickRandom" class="btn btn-accent" type="button">Zufälliges Ziel öffnen</button>
+    <p id="matchInfo" class="hint"></p>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>

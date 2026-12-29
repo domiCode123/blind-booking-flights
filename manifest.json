@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Blind Booking – Google Flights & Booking.com",
+  "version": "0.2.0",
+  "description": "Blendet Ziele, Karte, Airlines und Flugzeiten in Google Flights / Explore und Booking.com Flüge aus und filtert die Explore-Liste auf eine eigene Ziel-Whitelist.",
+  "permissions": ["storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Blind Booking Einstellungen"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.google.com/travel/*",
+        "https://www.google.de/travel/*",
+        "https://www.google.at/travel/*",
+        "https://www.google.ch/travel/*",
+        "https://flights.booking.com/*",
+        "https://www.booking.com/flights/*"
+      ],
+      "css": ["styles.css"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

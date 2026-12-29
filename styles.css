@@ -1,0 +1,201 @@
+/* =========================================================
+   Anti-Spoiler Boot State (bevor chrome.storage geladen ist)
+   ========================================================= */
+html.bb-booting .gm-style {
+  filter: blur(36px) grayscale(100%) !important;
+  pointer-events: none !important;
+}
+
+/* Fail-Closed: Airline-Logos sofort ab Frame 1 ausblenden, bis Blind Mode explizit AUS ist */
+html:not(.bb-blind-off) [style*="airline_logos"],
+html:not(.bb-blind-off) [style*="themeable-image"],
+html:not(.bb-blind-off) img[src*="airline_logos"],
+html:not(.bb-blind-off) img[src*="airlines_logo"] {
+  filter: blur(20px) brightness(0.35) saturate(0) !important;
+  opacity: 0.22 !important;
+  background-color: rgba(148, 163, 184, 0.35) !important;
+  border-radius: 4px !important;
+  pointer-events: none !important;
+}
+
+/* Booking.com Flüge: Fail-Closed Sofort-Maskierung */
+html:not(.bb-blind-off) [data-ui-name^="input_location_to_segment_"] [class*="content_with_title__content"],
+html:not(.bb-blind-off) [data-testid="flight_card_segment_destination_airport_0"],
+html:not(.bb-blind-off) [data-testid="flight_card_segment_departure_airport_1"],
+html:not(.bb-blind-off) [data-testid="flight_card_carriers"],
+html:not(.bb-blind-off) [data-testid="flight_times_filter_v2_arrival_label"] {
+  filter: blur(8px) !important;
+  user-select: none !important;
+  color: transparent !important;
+  background: rgba(148, 163, 184, 0.35) !important;
+  border-radius: 4px !important;
+}
+
+html:not(.bb-blind-off) [class*="AiSummary-desktop-module__root"],
+html:not(.bb-blind-off) [data-testid="airlines_filter"] {
+  display: none !important;
+}
+
+/* Kurzer Übergangs-Blur bei SPA-Seitenwechseln (z. B. Klick auf „View flights“ / „Select flight“) */
+html.bb-transitioning:not(.bb-blind-off) [role="main"] {
+  filter: blur(24px) brightness(0.55) !important;
+  pointer-events: none !important;
+}
+
+/* =========================================================
+   Explore-Karte komplett verdecken
+   ========================================================= */
+.bb-map-container {
+  position: relative !important;
+}
+
+.bb-map-blurred {
+  filter: blur(32px) brightness(0.35) saturate(0) !important;
+  pointer-events: none !important;
+  user-select: none !important;
+}
+
+.bb-map-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: radial-gradient(circle at center, rgba(20, 24, 34, 0.88), rgba(11, 14, 21, 0.96));
+  color: #f1f5f9;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  text-align: center;
+  padding: 24px;
+  pointer-events: auto;
+  user-select: none;
+  backdrop-filter: blur(18px);
+}
+
+.bb-map-overlay-badge {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.bb-map-overlay-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.bb-map-overlay-sub {
+  font-size: 14px;
+  color: #cbd5e1;
+  max-width: 340px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* =========================================================
+   Whitelist: Nicht erlaubte Karten ausblenden
+   ========================================================= */
+.bb-card-hidden,
+.bb-section-hidden {
+  display: none !important;
+}
+
+/* Hinweisbanner, wenn Whitelist aktiv ist und 0 Treffer */
+.bb-empty-notice {
+  margin: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* =========================================================
+   Maskierung innerhalb sichtbarer Explore-Karten
+   ========================================================= */
+.bb-masked-img {
+  filter: blur(28px) brightness(0.4) saturate(0) !important;
+  opacity: 0.28 !important;
+  pointer-events: none !important;
+}
+
+.bb-masked-heading {
+  font-size: 0 !important;
+  line-height: normal !important;
+  color: transparent !important;
+  text-shadow: none !important;
+}
+
+.bb-masked-heading::before {
+  content: attr(data-bb-label);
+  display: inline-block;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  color: #f8fafc !important;
+  background: #334155;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  padding: 2px 9px;
+  letter-spacing: 0.01em;
+}
+
+.bb-masked-text {
+  filter: blur(8px) !important;
+  user-select: none !important;
+  color: transparent !important;
+  background: rgba(148, 163, 184, 0.35) !important;
+  border-radius: 4px !important;
+}
+
+/* Suchfeld-Ziele / Chips in Google Flights */
+.bb-masked-input {
+  filter: blur(10px) !important;
+  user-select: none !important;
+}
+
+/* Status-Badge unten rechts (anklickbar zum Ein-/Ausschalten) */
+.bb-status-pill {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 999999;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  border-radius: 999px;
+  padding: 9px 15px;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+}
+
+.bb-status-pill:hover {
+  background: #1e293b;
+  border-color: #60a5fa;
+  transform: translateY(-1px);
+}
+
+.bb-status-pill--paused {
+  background: #1e293b;
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.bb-status-pill--off {
+  display: none;
+}
